@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://bdhc8d12biasp"]
+[gd_scene load_steps=7 format=3 uid="uid://bdhc8d12biasp"]
 
 [ext_resource type="TileSet" uid="uid://b6ou3tn475i5n" path="res://test.tres" id="1_f3sb7"]
 [ext_resource type="PackedScene" uid="uid://b18sninao815m" path="res://Player/Player.tscn" id="1_fj7yv"]
 [ext_resource type="Texture2D" uid="uid://bj4lkigtuocop" path="res://Tilesets/black.png" id="1_tlwt5"]
+[ext_resource type="Script" uid="uid://cw7yw1qgm8b5e" path="res://test_block.gd" id="4_036b0"]
 [ext_resource type="Script" uid="uid://gaq5ipjyrncv" path="res://Modules/Interactions/Interaction area/interaction_area.gd" id="4_aqk2v"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_036b0"]
@@ -30,13 +31,21 @@ y_sort_enabled = true
 tile_map_data = PackedByteArray(0, 0, 250, 255, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 250, 255, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0)
 tile_set = ExtResource("1_f3sb7")
 
-[node name="InteractionArea" type="Area2D" parent="."]
+[node name="TestBlock" type="Node2D" parent="."]
+position = Vector2(10, 67)
+script = ExtResource("4_036b0")
+
+[node name="InteractionArea" type="Area2D" parent="TestBlock"]
+position = Vector2(-8, -24)
+collision_layer = 0
+collision_mask = 2
 script = ExtResource("4_aqk2v")
 metadata/_custom_type_script = "uid://gaq5ipjyrncv"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
-position = Vector2(-53, -136)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestBlock/InteractionArea"]
+position = Vector2(-56, -172)
 scale = Vector2(15, 15)
 shape = SubResource("CircleShape2D_036b0")
 
 [node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(-41, -45)
