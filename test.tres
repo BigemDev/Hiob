@@ -1,0 +1,49 @@
+[gd_resource type="TileSet" load_steps=5 format=3 uid="uid://b6ou3tn475i5n"]
+
+[ext_resource type="Texture2D" uid="uid://cwupju87e4lvp" path="res://Tilesets/LunarLandscape_Exports_001-7-Rock-8.png" id="1_umafu"]
+[ext_resource type="Texture2D" uid="uid://d3fhpj133bad1" path="res://Tilesets/tilesheet_complete.png" id="2_hr0ed"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_hr0ed"]
+texture = ExtResource("1_umafu")
+texture_region_size = Vector2i(81, 40)
+1:1/0 = 0
+4:1/0 = 0
+3:1/0 = 0
+2:1/0 = 0
+0:1/0 = 0
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -20, -40.5, 0, 0, 20, 40.5, 0)
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+3:3/0 = 0
+2:3/0 = 0
+1:3/0 = 0
+0:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ofhgo"]
+texture = ExtResource("2_hr0ed")
+texture_region_size = Vector2i(111, 128)
+0:0/0 = 0
+0:0/0/texture_origin = Vector2i(0, -30)
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(0, -32, -55.5, 0, -46, 67, -1, 92, 40, 70, 55.5, 0)
+6:5/0 = 0
+6:5/0/texture_origin = Vector2i(0, -30)
+6:5/0/physics_layer_0/polygon_0/points = PackedVector2Array(-1.20999, 50.82, -27.83, 56.87, -58, 62, 2, 93, 54, 61, 24.2, 55.66)
+
+[resource]
+tile_shape = 1
+tile_layout = 5
+tile_size = Vector2i(111, 64)
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_priority = 2.0
+sources/1 = SubResource("TileSetAtlasSource_hr0ed")
+sources/2 = SubResource("TileSetAtlasSource_ofhgo")

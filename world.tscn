@@ -1,0 +1,42 @@
+[gd_scene load_steps=6 format=3 uid="uid://bdhc8d12biasp"]
+
+[ext_resource type="TileSet" uid="uid://b6ou3tn475i5n" path="res://test.tres" id="1_f3sb7"]
+[ext_resource type="PackedScene" uid="uid://b18sninao815m" path="res://Player/Player.tscn" id="1_fj7yv"]
+[ext_resource type="Texture2D" uid="uid://bj4lkigtuocop" path="res://Tilesets/black.png" id="1_tlwt5"]
+[ext_resource type="Script" uid="uid://gaq5ipjyrncv" path="res://Modules/Interactions/Interaction area/interaction_area.gd" id="4_aqk2v"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_036b0"]
+
+[node name="Node2D" type="Node2D"]
+metadata/_edit_horizontal_guides_ = [-82.0]
+
+[node name="TileMap" type="Node2D" parent="."]
+
+[node name="Floor" type="Sprite2D" parent="TileMap"]
+position = Vector2(9.53674e-07, 0)
+scale = Vector2(100, 100)
+texture = ExtResource("1_tlwt5")
+
+[node name="Player" parent="TileMap" instance=ExtResource("1_fj7yv")]
+position = Vector2(101, 88)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="TileMap"]
+y_sort_enabled = true
+tile_map_data = PackedByteArray(0, 0, 252, 255, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 252, 255, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 251, 255, 2, 0, 2, 0, 0, 0, 0, 0, 0, 0, 251, 255, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0, 252, 255, 254, 255, 2, 0, 6, 0, 5, 0, 0, 0)
+tile_set = ExtResource("1_f3sb7")
+
+[node name="TileMapLayer2" type="TileMapLayer" parent="TileMap"]
+y_sort_enabled = true
+tile_map_data = PackedByteArray(0, 0, 250, 255, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 250, 255, 1, 0, 2, 0, 0, 0, 0, 0, 0, 0)
+tile_set = ExtResource("1_f3sb7")
+
+[node name="InteractionArea" type="Area2D" parent="."]
+script = ExtResource("4_aqk2v")
+metadata/_custom_type_script = "uid://gaq5ipjyrncv"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+position = Vector2(-53, -136)
+scale = Vector2(15, 15)
+shape = SubResource("CircleShape2D_036b0")
+
+[node name="Camera2D" type="Camera2D" parent="."]
